@@ -36,7 +36,7 @@ struct ScanView: View {
                 ObjectCaptureView(session: session).ignoresSafeArea()
                 VStack { Spacer(); controls(session) }.padding(Design.Space.xl)
             }
-            VStack { HStack { Button("Cancel") { stop(); dismiss() }.fontWeight(.semibold).padding(.horizontal, Design.Space.l).frame(minHeight: 44).background(.regularMaterial, in: .capsule); Spacer() }; Spacer() }.padding(Design.Space.l)
+            VStack { HStack { Spacer(); Button("Cancel") { stop(); dismiss() }.fontWeight(.semibold).padding(.horizontal, Design.Space.l).frame(minHeight: 44).background(.regularMaterial, in: .capsule) }; Spacer() }.padding(Design.Space.l)
         }
         .onAppear { if session == nil { begin() } }
         .onDisappear { stop() }

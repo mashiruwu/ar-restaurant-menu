@@ -31,11 +31,11 @@ struct TableView: View {
                 Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(PrimaryButton())
             }.background(Design.Colors.paper).opacity(access == .notDetermined ? 0 : 1) }
             VStack {
-                HStack {
-                    roundButton("xmark", "Close") { dismiss() }
+                HStack(spacing: Design.Space.s) {
                     Spacer()
                     if table.count > 0 { roundButton("trash", "Clear the table") { table.clear() } }
-                }
+                    roundButton("xmark", "Close") { dismiss() }
+                }.padding(.horizontal, Design.Space.l)
                 if access == .authorized || isPreview, let hint = table.hint { Text(hint).font(.headline).padding(.horizontal, Design.Space.l).padding(.vertical, Design.Space.m).background(.regularMaterial, in: .capsule).transition(.opacity) }
                 Spacer()
                 if access == .authorized || isPreview { shelf }
@@ -73,7 +73,7 @@ struct TableView: View {
 
     private func roundButton(_ icon: String, _ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) { Image(systemName: icon).font(.headline).foregroundStyle(Design.Colors.ink).frame(width: 48, height: 48).background(.regularMaterial, in: .circle) }
-            .accessibilityLabel(label).padding(.horizontal, Design.Space.l)
+            .accessibilityLabel(label)
     }
 }
 
